@@ -15,3 +15,6 @@ The storage adapter is separate from the UI. The manifest alone does not provide
 
 ## PWA preview (v0.3)
 A service worker prepares the public root shell and same-origin static assets only. Offline use requires one successful online visit and a completed preparation indicator. Never caches private routes or API responses. Browser storage remains origin-specific: preview and production data are separate. Run npm test on Node 24. Offline browser E2E and native APK are pending. Do not install the preview for real financial data until tested.
+
+## Visual system v0.4
+Premium local-first dashboard, local SVG icons, responsive navigation, six-month cash-flow chart, privacy masking of figures and charts. No new network dependencies. Visual/device acceptance and offline regression tests remain required.
