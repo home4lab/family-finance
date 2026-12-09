@@ -18,3 +18,6 @@ A service worker prepares the public root shell and same-origin static assets on
 
 ## Visual system v0.4
 Premium local-first dashboard, local SVG icons, responsive navigation, six-month cash-flow chart, privacy masking of figures and charts. No new network dependencies. Visual/device acceptance and offline regression tests remain required.
+
+## v0.5 financial modules
+Monthly category budgets, manual outstanding principal tracking, asset valuations and indicative net worth. Legacy backups migrate on read; new export uses version 2. Cash is still the existing signed transaction total; debt and asset entries do not post to cash or expense automatically. Do not record the same asset as cash or a savings goal. Full linked double-entry journal, wallets, interest, transfers, market pricing, and historical net worth are pending. Keep a backup before changing versions; old clients do not preserve new module fields.

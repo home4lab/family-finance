@@ -1,11 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {empty,validate,totals} from '../lib/core.ts';
+import {empty,validate,totals,budgetUsed,outstanding,wealth} from '../lib/core.ts';
 const t={id:'1',name:'Gaji',category:'Pendapatan',amount:100000,date:'2026-12-09'};
 test('empty ledger',()=>assert.deepEqual(totals(empty().transactions),{income:0,expense:0,balance:0}));
 test('ledger totals',()=>assert.deepEqual(totals([t,{...t,id:'2',amount:-15000}]),{income:100000,expense:15000,balance:85000}));
-test('valid backup',()=>assert.deepEqual(validate({transactions:[t],pockets:[]}),{transactions:[t],pockets:[]}));
+test('valid backup',()=>assert.deepEqual(validate({transactions:[t],pockets:[]}),{...empty(),transactions:[t]}));
 test('duplicate ID rejected',()=>assert.throws(()=>validate({transactions:[t,t],pockets:[]})));
 test('invalid calendar date rejected',()=>assert.throws(()=>validate({transactions:[{...t,date:'2026-02-30'}],pockets:[]})));
 test('fractional rupiah rejected',()=>assert.throws(()=>validate({transactions:[{...t,amount:1.5}],pockets:[]})));
 test('invalid pocket rejected',()=>assert.throws(()=>validate({transactions:[],pockets:[{id:'p',name:'Goal',target:100,saved:101}]})));
+
+test('legacy backup migrates with empty modules',()=>assert.deepEqual(validate({transactions:[],pockets:[]}),empty()));
+test('budget matches month and normalized category only',()=>assert.equal(budgetUsed({id:'b',category:'Makan',month:'2026-12',limit:100},[{...t,amount:-40,category:' makan '},{...t,amount:-20,category:'Makan',date:'2026-11-01'},{...t,amount:10,category:'Makan'}]),40));
+test('duplicate monthly category budget rejected',()=>assert.throws(()=>validate({...empty(),budgets:[{id:'1',category:'Makan',month:'2026-12',limit:100},{id:'2',category:'makan',month:'2026-12',limit:200}]})));
+const debt={id:'d',name:'Loan',kind:'debt' as const,principal:100,due:'2026-12-31',payments:[{id:'p',amount:20,date:'2026-12-09'}]};
+test('outstanding principal',()=>assert.equal(outstanding(debt),80));
+test('overpayment rejected',()=>assert.throws(()=>validate({...empty(),obligations:[{...debt,payments:[{id:'p',amount:101,date:'2026-12-09'}]}]})));
+test('net worth excludes savings pockets to avoid duplication',()=>assert.equal(wealth({...empty(),transactions:[{...t,amount:500}],pockets:[{id:'p',name:'Goal',saved:200,target:300}],assets:[{id:'a',name:'Gold',kind:'gold',cost:100,value:150,date:'2026-12-09'}],obligations:[debt]}).net,570));
+test('negative valuation rejected',()=>assert.throws(()=>validate({...empty(),assets:[{id:'a',name:'Gold',kind:'gold',cost:100,value:-1,date:'2026-12-09'}]})));

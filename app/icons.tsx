@@ -1,5 +1,8 @@
 import type {ReactNode} from 'react';
 const paths:Record<string,ReactNode>={
+Budget:<><path d="M12 3v9h9A9 9 0 1 1 12 3Z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15Z"/></>,
+'Utang & Piutang':<><path d="M3 8h18M7 4l-4 4 4 4m14 4H3m14-4 4 4-4 4"/></>,
+Kekayaan:<><path d="M3 10 12 3l9 7v11H3Z"/><path d="M9 21v-7h6v7"/></>,
 Ringkasan:<><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></>,
 Transaksi:<><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/></>,
 Kantong:<><path d="M4 7h15a2 2 0 0 1 2 2v10H5a2 2 0 0 1-2-2V7l14-4v4"/><path d="M21 12h-5v4h5"/></>,

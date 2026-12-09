@@ -1,7 +1,7 @@
 /* Cache ONLY the public local-first shell and immutable Next.js assets.
  * Never cache API, account, management, or non-root navigation responses.
  */
-const CACHE='ff-local-v0.4.0';
+const CACHE='ff-local-v0.5.0';
 const STATIC=['/manifest.webmanifest','/icon.svg','/icon-192.png','/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim()})()));
