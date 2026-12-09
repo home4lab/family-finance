@@ -21,3 +21,6 @@ Premium local-first dashboard, local SVG icons, responsive navigation, six-month
 
 ## v0.5 financial modules
 Monthly category budgets, manual outstanding principal tracking, asset valuations and indicative net worth. Legacy backups migrate on read; new export uses version 2. Cash is still the existing signed transaction total; debt and asset entries do not post to cash or expense automatically. Do not record the same asset as cash or a savings goal. Full linked double-entry journal, wallets, interest, transfers, market pricing, and historical net worth are pending. Keep a backup before changing versions; old clients do not preserve new module fields.
+
+## v0.6 wallet foundation
+Default wallet preserves legacy transaction history. Additional wallets, opening balances, transaction editing and atomic transfer records. Backup v3; accepts v1/v2. Transfers do not affect income, expenses or net worth. Capital classification reserved for linked journal entries. Debt and asset cash posting, recurring transactions and full double-entry accounting remain pending. Negative balances are permitted for reconciliation. Do not run older versions against upgraded data; export before changing origins.

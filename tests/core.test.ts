@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {empty,validate,totals,budgetUsed,outstanding,wealth} from '../lib/core.ts';
+import {empty,validate,totals,budgetUsed,outstanding,wealth,walletBalance,cashBalance} from '../lib/core.ts';
 const t={id:'1',name:'Gaji',category:'Pendapatan',amount:100000,date:'2026-12-09'};
 test('empty ledger',()=>assert.deepEqual(totals(empty().transactions),{income:0,expense:0,balance:0}));
 test('ledger totals',()=>assert.deepEqual(totals([t,{...t,id:'2',amount:-15000}]),{income:100000,expense:15000,balance:85000}));
@@ -18,3 +18,11 @@ test('outstanding principal',()=>assert.equal(outstanding(debt),80));
 test('overpayment rejected',()=>assert.throws(()=>validate({...empty(),obligations:[{...debt,payments:[{id:'p',amount:101,date:'2026-12-09'}]}]})));
 test('net worth excludes savings pockets to avoid duplication',()=>assert.equal(wealth({...empty(),transactions:[{...t,amount:500}],pockets:[{id:'p',name:'Goal',saved:200,target:300}],assets:[{id:'a',name:'Gold',kind:'gold',cost:100,value:150,date:'2026-12-09'}],obligations:[debt]}).net,570));
 test('negative valuation rejected',()=>assert.throws(()=>validate({...empty(),assets:[{id:'a',name:'Gold',kind:'gold',cost:100,value:-1,date:'2026-12-09'}]})));
+
+test('legacy transactions belong to default wallet',()=>assert.equal(walletBalance(validate({transactions:[t],pockets:[]}), 'default'),100000));
+const two={...empty(),wallets:[...empty().wallets,{id:'bank',name:'Bank',kind:'bank' as const,opening:1000}],transactions:[t],transfers:[{id:'tr',from:'default',to:'bank',amount:250,date:'2026-12-09'}]};
+test('transfer preserves total cash and changes individual balances',()=>{assert.equal(walletBalance(two,'default'),99750);assert.equal(walletBalance(two,'bank'),1250);assert.equal(cashBalance(two),101000)});
+test('self transfer rejected',()=>assert.throws(()=>validate({...two,transfers:[{...two.transfers[0],to:'default'}]})));
+test('unknown wallet rejected',()=>assert.throws(()=>validate({...empty(),transactions:[{...t,walletId:'unknown'}]})));
+test('capital movement not included in income or expense',()=>assert.deepEqual(totals([{...t,amount:-100,classification:'capital'}]),{income:0,expense:0,balance:-100}));
+test('capital movement excluded from budget',()=>assert.equal(budgetUsed({id:'b',category:'Makan',month:'2026-12',limit:100},[{...t,amount:-40,category:'Makan',classification:'capital'}]),0));

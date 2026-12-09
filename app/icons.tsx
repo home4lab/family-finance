@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react';
 const paths:Record<string,ReactNode>={
+Dompet:<><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18m-5 5h5"/></>,
 Budget:<><path d="M12 3v9h9A9 9 0 1 1 12 3Z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15Z"/></>,
 'Utang & Piutang':<><path d="M3 8h18M7 4l-4 4 4 4m14 4H3m14-4 4 4-4 4"/></>,
 Kekayaan:<><path d="M3 10 12 3l9 7v11H3Z"/><path d="M9 21v-7h6v7"/></>,
