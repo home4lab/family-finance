@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {empty,validate,totals} from '../lib/core.ts';
+const t={id:'1',name:'Gaji',category:'Pendapatan',amount:100000,date:'2026-12-09'};
+test('empty ledger',()=>assert.deepEqual(totals(empty().transactions),{income:0,expense:0,balance:0}));
+test('ledger totals',()=>assert.deepEqual(totals([t,{...t,id:'2',amount:-15000}]),{income:100000,expense:15000,balance:85000}));
+test('valid backup',()=>assert.deepEqual(validate({transactions:[t],pockets:[]}),{transactions:[t],pockets:[]}));
+test('duplicate ID rejected',()=>assert.throws(()=>validate({transactions:[t,t],pockets:[]})));
+test('invalid calendar date rejected',()=>assert.throws(()=>validate({transactions:[{...t,date:'2026-02-30'}],pockets:[]})));
+test('fractional rupiah rejected',()=>assert.throws(()=>validate({transactions:[{...t,amount:1.5}],pockets:[]})));
+test('invalid pocket rejected',()=>assert.throws(()=>validate({transactions:[],pockets:[{id:'p',name:'Goal',target:100,saved:101}]})));

@@ -12,3 +12,6 @@ Node.js 24 recommended. Run npm install, npm run typecheck, npm run build, npm r
 - iOS: PWA first; native distribution later.
 
 The storage adapter is separate from the UI. The manifest alone does not provide offline app loading; service worker and cross-browser install testing are pending. Native app and APK are not yet built. No private management code or secrets belong in this repository. License selection pending; public visibility alone does not grant an open-source license.
+
+## PWA preview (v0.3)
+A service worker prepares the public root shell and same-origin static assets only. Offline use requires one successful online visit and a completed preparation indicator. Never caches private routes or API responses. Browser storage remains origin-specific: preview and production data are separate. Run npm test on Node 24. Offline browser E2E and native APK are pending. Do not install the preview for real financial data until tested.
