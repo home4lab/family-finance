@@ -24,3 +24,6 @@ Monthly category budgets, manual outstanding principal tracking, asset valuation
 
 ## v0.6 wallet foundation
 Default wallet preserves legacy transaction history. Additional wallets, opening balances, transaction editing and atomic transfer records. Backup v3; accepts v1/v2. Transfers do not affect income, expenses or net worth. Capital classification reserved for linked journal entries. Debt and asset cash posting, recurring transactions and full double-entry accounting remain pending. Negative balances are permitted for reconciliation. Do not run older versions against upgraded data; export before changing origins.
+
+## v0.7 linked journal
+Optional wallet posting for new loans, principal payments with separate interest, asset purchases and full sales. Historical records do not post retroactively. Related entries are validated atomically. Backup v4 accepts v1–v3. Corrections/reversals, partial sales, recurring transactions and full double-entry accounting remain pending. Back up data before changing origin; older versions must not write upgraded data.
