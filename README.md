@@ -27,3 +27,6 @@ Default wallet preserves legacy transaction history. Additional wallets, opening
 
 ## v0.7 linked journal
 Optional wallet posting for new loans, principal payments with separate interest, asset purchases and full sales. Historical records do not post retroactively. Related entries are validated atomically. Backup v4 accepts v1–v3. Corrections/reversals, partial sales, recurring transactions and full double-entry accounting remain pending. Back up data before changing origin; older versions must not write upgraded data.
+
+## v0.7.1 premium UI refinement
+Reduced decorative headings and repetitive copy across all modules; compact mobile navigation with More menu, quieter header and offline status, consistent spacing and forms. No ledger schema or storage changes.
