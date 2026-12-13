@@ -38,3 +38,9 @@ test('linked journal cannot be removed independently',()=>{const l=syncJournal({
 test('linked journal cannot be altered independently',()=>{const l=syncJournal({...empty(),assets:[gold]});assert.throws(()=>validate({...l,transactions:l.transactions.map(t=>({...t,amount:-99}))}))});
 test('journal regeneration is idempotent',()=>{const l=syncJournal({...empty(),assets:[gold]});assert.deepEqual(syncJournal(l),l)});
 test('historical assets and obligations never post retroactively',()=>assert.equal(syncJournal({...empty(),obligations:[debt],assets:[{id:'a',name:'Old',kind:'other',cost:100,value:100,date:'2026-12-09'}]}).transactions.length,0));
+
+import {translate,defaultLanguage,formatDate,formatMoney,walletName} from '../lib/i18n.ts';
+test('English is default and Indonesian labels remain available',()=>{assert.equal(defaultLanguage,'en');assert.equal(translate('en','Ringkasan'),'Overview');assert.equal(translate('id','Ringkasan'),'Ringkasan')});
+test('unknown translation keys preserve text',()=>{assert.equal(translate('en','custom label'),'custom label');assert.equal(translate('en','__proto__'),'__proto__')});
+test('locale formatting preserves IDR and calendar date',()=>{assert.match(formatMoney('en',1000),/Rp|IDR/);assert.match(formatMoney('id',1000),/Rp/);assert.match(formatDate('en','2026-12-09'),/9 Dec 2026/)});
+test('wallet name display preserves custom names',()=>{assert.equal(walletName('en',{id:'default',name:'Dompet utama'}),'Main wallet');assert.equal(walletName('en',{id:'other',name:'Dompet utama'}),'Dompet utama')});
