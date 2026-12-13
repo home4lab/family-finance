@@ -1,6 +1,7 @@
 export type Language='en'|'id';
 export const defaultLanguage:Language='en';
 const en:Record<string,string>={
+"Perpindahan modal":"Capital movements",
   "Ringkasan": "Overview",
   "Transaksi": "Transactions",
   "Dompet": "Wallets",
