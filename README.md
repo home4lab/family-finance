@@ -30,3 +30,6 @@ Optional wallet posting for new loans, principal payments with separate interest
 
 ## v0.7.1 premium UI refinement
 Reduced decorative headings and repetitive copy across all modules; compact mobile navigation with More menu, quieter header and offline status, consistent spacing and forms. No ledger schema or storage changes.
+
+## v0.8 English-first localization
+English by default, Indonesian selectable in the header. Locale and dark theme preferences persist locally. Shared dictionary, locale-specific dates and IDR formatting; user-entered names and categories remain unchanged. No ledger schema change. Browser-level localization and accessibility testing remain required.
