@@ -190,6 +190,7 @@ const en:Record<string,string>={
   "Penyimpanan dibatalkan.": "Save cancelled."
 };
 const id:Record<string,string>={
+"Edit":"Ubah","Backup & restore":"Cadangkan & pulihkan","Export JSON":"Ekspor JSON","Restore JSON":"Pulihkan JSON","Transfer":"Transfer","FREE · LOCAL":"GRATIS · LOKAL","LOCAL EDITION":"EDISI LOKAL",
   "Invalid journal reference.": "Referensi jurnal tidak valid.",
   "Payment precedes loan.": "Tanggal pembayaran sebelum pinjaman.",
   "Purchase cost must be positive.": "Harga pembelian harus positif.",
@@ -209,3 +210,5 @@ export const translate=(lang:Language,key:string)=>Object.prototype.hasOwnProper
 export function journalName(lang:Language,name:string){if(lang==='en')return name;const prefixes:Record<string,string>={'Loan principal: ':'Pokok pinjaman: ','Principal payment: ':'Pembayaran pokok: ','Interest: ':'Bunga: ','Asset purchase: ':'Pembelian aset: ','Asset sale: ':'Penjualan aset: '};for(const [a,b] of Object.entries(prefixes))if(name.startsWith(a))return b+name.slice(a.length);return name}
 export function formatDate(lang:Language,date:string){const d=new Date(date+'T00:00:00Z');return Number.isNaN(d.valueOf())?date:new Intl.DateTimeFormat(lang==='en'?'en-GB':'id-ID',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(d)}
 export function formatMoney(lang:Language,n:number){return new Intl.NumberFormat(lang==='en'?'en-ID':'id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n)}
+
+export function walletName(lang:Language,w:{id:string;name:string}|undefined){return w?w.id==='default'&&w.name==='Dompet utama'?translate(lang,w.name):w.name:''}
