@@ -40,3 +40,5 @@ header{justify-content:flex-end;background:transparent;border:0;min-height:62px;
  .panel{padding:17px;margin-bottom:13px;border-radius:16px}.panel h2{font-size:17px}.modulemetrics{gap:8px;margin:14px 0}.modulemetrics article{padding:11px}.modulemetrics strong{font-size:clamp(16px,4vw,22px)}.panelhead{gap:8px}.moduleitem .panelhead strong{max-width:100%;overflow-wrap:anywhere}.dialog{padding:20px}.dialog input,.dialog select{font-size:16px}.offline-status{bottom:calc(77px + env(safe-area-inset-bottom));right:12px}
 }
 @media(max-width:360px){.intro{flex-wrap:wrap}.mobilenav button{font-size:9px}.content{padding-inline:12px}.modulemetrics{grid-template-columns:1fr 1fr}}
+
+.language-switch{font-size:12px;font-weight:600;min-height:36px;padding:5px 8px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--text);width:auto}.mobilenav button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}.desktopnav button span{overflow-wrap:anywhere}@media(max-width:760px){.language-switch{min-height:34px;font-size:12px;padding:4px 5px}.mobilenav button{font-size:clamp(9px,2.5vw,10px)}}
