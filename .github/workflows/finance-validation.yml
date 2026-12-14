@@ -20,7 +20,13 @@ jobs:
           node --version
           node -e 'if (process.versions.node.split(".")[0] !== "24") process.exit(1)'
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: |
+          if git ls-files --error-unmatch package-lock.json >/dev/null 2>&1; then
+            npm ci --no-audit --no-fund
+          else
+            echo 'Diagnostic install only: committed lockfile is required for release.'
+            npm install --no-audit --no-fund
+          fi
       - run: npm test
       - run: npm run lint
       - run: npm run typecheck
