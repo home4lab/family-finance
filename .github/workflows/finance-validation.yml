@@ -1,7 +1,7 @@
 name: Finance validation
 on:
   pull_request:
-    branches: [main, fix/v0.8.1-release-validation]
+    branches: [main, fix/v0.8.1-release-validation, feat/devops-02-finance-ci]
 permissions:
   contents: read
 jobs:
@@ -25,7 +25,24 @@ jobs:
             npm ci --no-audit --no-fund
           else
             echo 'Diagnostic install only: committed lockfile is required for release.'
-            npm install --no-audit --no-fund
+            npm install --package-lock-only --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/
+            node - <<'NODE'
+          const fs = require('node:fs');
+          const lock = JSON.parse(fs.readFileSync('package-lock.json','utf8'));
+          if (lock.lockfileVersion !== 3 || !lock.packages) throw Error('Unexpected lockfile format');
+          for (const [key, entry] of Object.entries(lock.packages)) {
+            if (!key) continue;
+            if (!entry.resolved || !entry.integrity) throw Error('Missing registry integrity');
+            const url = new URL(entry.resolved);
+            if (url.origin !== 'https://registry.npmjs.org' || url.username || url.password || url.search || url.hash) throw Error('Non-public registry metadata');
+          }
+          const bytes = fs.readFileSync('package-lock.json');
+          const encoded = bytes.toString('base64');
+          console.log('FIN_LOCK_SHA256:' + require('node:crypto').createHash('sha256').update(bytes).digest('hex'));
+          for (let i=0; i<encoded.length; i+=2048) console.log('FIN_LOCK_PART:' + (i/2048) + ':' + encoded.slice(i,i+2048));
+          console.log('FIN_LOCK_END:' + Math.ceil(encoded.length/2048));
+          NODE
+            npm ci --no-audit --no-fund
           fi
       - run: npm test
       - run: npm run lint
