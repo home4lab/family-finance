@@ -44,3 +44,7 @@ test('English is default and Indonesian labels remain available',()=>{assert.equ
 test('unknown translation keys preserve text',()=>{assert.equal(translate('en','custom label'),'custom label');assert.equal(translate('en','__proto__'),'__proto__')});
 test('locale formatting preserves IDR and calendar date',()=>{assert.match(formatMoney('en',1000),/Rp|IDR/);assert.match(formatMoney('id',1000),/Rp/);assert.match(formatDate('en','2026-12-09'),/9 Dec 2026/)});
 test('wallet name display preserves custom names',()=>{assert.equal(walletName('en',{id:'default',name:'Dompet utama'}),'Main wallet');assert.equal(walletName('en',{id:'other',name:'Dompet utama'}),'Dompet utama')});
+
+test('v4 backup JSON roundtrip preserves linked principal and interest',()=>{const l=validate(syncJournal({...empty(),obligations:[{...linkedDebt,payments:[{id:'p',amount:20,interest:5,walletId:'default',date:'2026-12-09'}]}]}));assert.deepEqual(validate(JSON.parse(JSON.stringify({version:4,data:l})).data),l)});
+test('legacy backup without module arrays retains transaction and savings data',()=>{const l=validate({transactions:[t],pockets:[]});assert.equal(l.transactions[0].id,t.id);assert.equal(l.wallets[0].id,'default');assert.deepEqual(l.transfers,[]);assert.deepEqual(l.assets,[])});
+test('capital filter label is bilingual',()=>{assert.equal(translate('en','Perpindahan modal'),'Capital movements');assert.equal(translate('id','Perpindahan modal'),'Perpindahan modal')});
