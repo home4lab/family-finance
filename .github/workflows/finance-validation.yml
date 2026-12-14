@@ -1,21 +1,31 @@
 name: Finance validation
 on:
   pull_request:
-    branches: [main]
+    branches: [main, fix/v0.8.1-release-validation]
 permissions:
   contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11bd71901bbe5b2602ce69d1d84da5d45d6ee6119
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24'
-      - run: npm install --no-audit --no-fund
+      - name: Verify runtime
+        run: |
+          node --version
+          node -e 'if (process.versions.node.split(".")[0] !== "24") process.exit(1)'
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+      - name: Require committed lockfile for release
+        run: |
+          git ls-files --error-unmatch package-lock.json
+          git diff --exit-code -- package.json package-lock.json
